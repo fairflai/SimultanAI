@@ -27,7 +27,7 @@ test('factory: unknown name fails listing the valid ones', () => {
 
 test('factory: models come from env with documented defaults', () => {
   assert.equal(createProvider('openai').model, 'gpt-realtime-translate');
-  assert.equal(createProvider('google').model, 'gemini-3.5-live-translate-preview');
+  assert.equal(createProvider('google').model, 'gemini-4-live-translate');
   process.env.OPENAI_MODEL = 'x';
   assert.equal(createProvider('openai').model, 'x');
   delete process.env.OPENAI_MODEL;
@@ -89,7 +89,7 @@ const google = new GoogleProvider();
 
 test('google: outputAudioTranscription sits at setup level, translationConfig in generationConfig', () => {
   const msg = google.setupMessage('pl') as { setup: Record<string, unknown> & { generationConfig: Record<string, unknown> } };
-  assert.equal(msg.setup.model, 'models/gemini-3.5-live-translate-preview');
+  assert.equal(msg.setup.model, 'models/gemini-4-live-translate');
   assert.deepEqual(msg.setup.outputAudioTranscription, {});
   assert.equal('outputAudioTranscription' in msg.setup.generationConfig, false); // nesting it closes with 1007
   assert.deepEqual(msg.setup.generationConfig.translationConfig, { targetLanguageCode: 'pl' });
@@ -131,7 +131,7 @@ test('google: goAway timeLeft is a Duration string', () => {
 
 test('google: health probe is a GET of the model entry, key in the URL, no headers', () => {
   assert.deepEqual(google.healthRequest(), {
-    url: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-live-translate-preview?key=k',
+    url: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-4-live-translate?key=k',
   });
 });
 

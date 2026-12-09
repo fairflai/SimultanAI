@@ -29,7 +29,7 @@
   Realtime sessions are billed per minute even in silence; `/health` instead checks the provider with a free call (`models.get`).
 - Session expiry: OpenAI announces it (`session.created.expires_at`), Gemini does not: the provider emits `expires` at setupComplete + 10 min and the Translator also rotates on `goAway`.\
   The old session must be drained with 10 s of silence, otherwise it never emits the last sentence. `ROTATE_MARGIN_MS` exists only to test rotation.
-- Gemini: `setup` must be the first frame; `outputAudioTranscription` goes at `setup` level, NOT in `generationConfig` as in the Live translation guide example (there it closes with 1007); `translationConfig` lives in `generationConfig`; JSON frames may arrive as binary; the key is in the URL, never log the URL.
+- Gemini: `setup` must be the first frame; `outputAudioTranscription` goes at `setup` level, NOT in `generationConfig` (there it closes with 1007); `translationConfig` lives in `generationConfig`; JSON frames may arrive as binary; the key is in the URL, never log the URL.
 - Unmapped provider events arrive as `unknown` and are logged once per type: read the server logs before inventing names.
 - `/listen` requires a `ticket`: JWT HS256 signed in `web/app/ticket.ts` (Server Action, 50 s) and verified in `server/src/ticket.ts` with the same `LISTEN_SECRET`.\
   Never give the secret the `NEXT_PUBLIC_` prefix.\

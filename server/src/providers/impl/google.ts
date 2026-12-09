@@ -1,4 +1,4 @@
-// Google Gemini Live API (Google AI Studio key), model gemini-3.5-live-translate-preview.
+// Google Gemini Live API (Google AI Studio key), model gemini-4-live-translate.
 //
 // Facts that are costly to get wrong:
 // - The setup message must be the first frame; the server answers {setupComplete:{}}.
@@ -28,7 +28,7 @@ interface GeminiMessage {
 
 export class GoogleProvider extends Provider {
   readonly name = 'google';
-  readonly model = process.env.GEMINI_MODEL || 'gemini-3.5-live-translate-preview';
+  readonly model = process.env.GEMINI_MODEL || 'gemini-4-live-translate';
   readonly requiredEnv = ['GEMINI_API_KEY'];
   readonly capabilities = { subtitles: true };
   readonly inputSampleRate = 16000; // documented Live API input rate; client/_common.sh must match
@@ -46,8 +46,8 @@ export class GoogleProvider extends Provider {
     return ws;
   }
 
-  // First frame of a session. outputAudioTranscription is a top-level setup field (API reference),
-  // not part of generationConfig as the Live translation guide example shows: nesting it closes with 1007.
+  // First frame of a session. outputAudioTranscription is a top-level setup field, not part of
+  // generationConfig: nesting it closes with 1007.
   setupMessage(lang: string): object {
     return {
       setup: {
