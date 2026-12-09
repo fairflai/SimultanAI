@@ -18,8 +18,8 @@
     "verify": "npm run check && npm run lint && npm test"
   },
   "dependencies": {
-    "jose": "^6.2.19",
-    "libopus-wasm": "^0.4.1",
+    "jose": "^6.3.1",
+    "libopus-wasm": "^0.5.1",
     "ws": "^8.23.1"
   },
   "devDependencies": {
@@ -27,6 +27,6 @@
     "@types/ws": "^8.18.2",
     "eslint": "^10.16.0",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.74.0"
+    "typescript-eslint": "^8.75.0"
   }
 }

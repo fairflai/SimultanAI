@@ -6,7 +6,7 @@ import { Provider, rawToString, type HealthRequest, type ProviderEvent } from '.
 
 const URL = 'wss://api.openai.com/v1/realtime/translations';
 const MODELS_URL = 'https://api.openai.com/v1/models';
-const SAFETY_ID = createHash('sha256').update('poc-event-translation').digest('hex');
+const SAFETY_ID = createHash('sha256').update('ff-simultanai').digest('hex');
 
 // The subset of the wire events we read
 interface OpenAIEvent {

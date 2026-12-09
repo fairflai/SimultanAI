@@ -39,7 +39,7 @@ The providers live in `server/src/providers/`: an abstract `Provider` class with
 - `web/` Next.js page in TypeScript, a single client route
 
 > [!IMPORTANT]
-> The project should be considered experimental: so far it has only been used in controlled settings, not at large events.
+> The project should be considered experimental: so far it has been used at one real event, the Rebel Cell Italy Event in Milan on 29 October 2026, with about 150 participants.
 
 ## Contents
 
