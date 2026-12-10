@@ -30,7 +30,12 @@ flowchart LR
     subgraph server["🖥️ Docker server"]
         sessions["- provider session, language 1<br/>- provider session, language 2<br/>- ... one for each language in TARGET_LANGS"]
     end
-    server -- "WS (JWT ticket; audio + subtitles)" --> web["📱 Web page"]
+    server -- "WS (JWT ticket; audio + subtitles)" --> clients
+    subgraph clients["👥 Listeners, any client of the API"]
+        web["📱 Web page / PWA"]
+        app["📲 Native mobile app"]
+        screen["📺 Room screen, subtitles only"]
+    end
 ```
 
 - `client/` ffmpeg scripts, plus `dd` and `curl` that every system already has (nothing else runs on the PC)
